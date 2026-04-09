@@ -1,0 +1,7 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(//c/Users/Tle/Desktop/Web app/QC-DSV2/**)"
+    ]
+  }
+}

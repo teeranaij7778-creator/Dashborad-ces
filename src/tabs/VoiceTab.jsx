@@ -1,0 +1,49 @@
+import { useState } from 'react'
+import { regions, voiceRows, months5 } from '../data.js'
+import SectionTable from '../components/SectionTable.jsx'
+import { useCESData } from '../hooks/useCESData.jsx'
+
+function RegionTabs({ active, onChange }) {
+  return (
+    <div className="flex flex-wrap gap-2 mb-6">
+      {regions.map(r => (
+        <button
+          key={r}
+          onClick={() => onChange(r)}
+          className={`px-4 py-2 rounded text-sm font-medium transition-colors ${
+            active === r
+              ? 'bg-blue-700 text-white shadow'
+              : 'bg-white text-gray-600 border border-gray-300 hover:bg-gray-100'
+          }`}
+        >
+          {r}
+        </button>
+      ))}
+    </div>
+  )
+}
+
+function VoiceTab() {
+  const [region, setRegion] = useState('Total')
+  const { getValue, loading, error } = useCESData()
+
+  return (
+    <div>
+      <RegionTabs active={region} onChange={setRegion} />
+      {error && (
+        <div className="mb-4 bg-red-50 border border-red-200 text-red-600 px-4 py-2 rounded text-sm">
+          โหลดข้อมูลไม่สำเร็จ: {error}
+        </div>
+      )}
+      <SectionTable
+        title={`Voice — ${region}`}
+        rows={voiceRows}
+        months={months5}
+        loading={loading}
+        getValue={(month, fieldKey) => getValue(month, fieldKey, region)}
+      />
+    </div>
+  )
+}
+
+export default VoiceTab
