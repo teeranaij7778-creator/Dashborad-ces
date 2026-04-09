@@ -48,7 +48,7 @@ function DebugPanel() {
             {projectIds.length === 0
               ? <span className="text-gray-400">ไม่พบข้อมูล</span>
               : projectIds.map(pid => (
-                  <span key={pid} className="inline-block bg-blue-100 text-blue-700 text-xs px-2 py-0.5 rounded mr-1">
+                  <span key={pid} className="inline-block bg-[#9DC41A]/15 text-[#4a6a00] text-xs px-2 py-0.5 rounded mr-1">
                     {pid} ({groups[pid].length})
                   </span>
                 ))
@@ -70,7 +70,7 @@ function DebugPanel() {
             <div>
               <button
                 onClick={() => setShowFields(v => !v)}
-                className="text-blue-600 text-xs underline"
+                className="text-[#6a8a10] text-xs underline"
               >
                 {showFields ? 'ซ่อน' : 'แสดง'} field names ทั้งหมด ({allFields.length} fields)
               </button>
@@ -170,7 +170,7 @@ function AdminTab() {
           onChange={e => setProjectId(e.target.value)}
           placeholder="เช่น ces-2026-1, ces-jan-2026"
           disabled={uploading}
-          className="border border-gray-300 rounded-lg px-3 py-2 text-sm w-72 focus:outline-none focus:ring-2 focus:ring-blue-500 disabled:bg-gray-100"
+          className="border border-gray-300 rounded-lg px-3 py-2 text-sm w-72 focus:outline-none focus:ring-2 focus:ring-[#9DC41A] disabled:bg-gray-100"
         />
         <p className="text-xs text-gray-400 mt-1">ใช้แยกชุดข้อมูลแต่ละครั้ง</p>
       </div>
@@ -185,10 +185,10 @@ function AdminTab() {
           uploading
             ? 'border-gray-200 bg-gray-50 cursor-not-allowed'
             : dragging
-            ? 'border-blue-500 bg-blue-50'
+            ? 'border-[#9DC41A] bg-[#9DC41A]/5'
             : file
-            ? 'border-green-400 bg-green-50'
-            : 'border-gray-300 hover:border-blue-400 hover:bg-blue-50'
+            ? 'border-[#9DC41A] bg-[#9DC41A]/5'
+            : 'border-gray-300 hover:border-[#9DC41A] hover:bg-[#9DC41A]/5'
         }`}
       >
         <input
@@ -217,7 +217,7 @@ function AdminTab() {
         ) : (
           <div className="flex flex-col items-center gap-2 text-gray-400">
             <Upload size={36} />
-            <p className="text-sm">วางไฟล์ที่นี่ หรือ <span className="text-blue-600 font-medium">คลิกเพื่อเลือก</span></p>
+            <p className="text-sm">วางไฟล์ที่นี่ หรือ <span className="text-[#6a8a10] font-medium">คลิกเพื่อเลือก</span></p>
             <p className="text-xs">รองรับ .xlsx และ .xls เท่านั้น</p>
           </div>
         )}
@@ -232,7 +232,7 @@ function AdminTab() {
           </div>
           <div className="bg-gray-200 rounded-full h-2">
             <div
-              className="bg-blue-600 h-2 rounded-full transition-all duration-300"
+              className="bg-[#9DC41A] h-2 rounded-full transition-all duration-300"
               style={{ width: `${progress}%` }}
             />
           </div>
@@ -257,7 +257,7 @@ function AdminTab() {
       <button
         onClick={handleUpload}
         disabled={!canUpload}
-        className="px-8 py-2.5 bg-blue-700 text-white rounded-lg text-sm font-medium disabled:opacity-40 disabled:cursor-not-allowed hover:bg-blue-800 transition-colors"
+        className="px-8 py-2.5 bg-[#9DC41A] text-white rounded-lg text-sm font-medium disabled:opacity-40 disabled:cursor-not-allowed hover:bg-[#8ab015] transition-colors"
       >
         {uploading ? 'กำลังอัปโหลด...' : 'อัปโหลดไฟล์'}
       </button>

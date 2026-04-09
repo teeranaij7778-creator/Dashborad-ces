@@ -12,7 +12,7 @@ function RegionTabs({ active, onChange }) {
           onClick={() => onChange(r)}
           className={`px-4 py-2 rounded text-sm font-medium transition-colors ${
             active === r
-              ? 'bg-blue-700 text-white shadow'
+              ? 'bg-[#9DC41A] text-white shadow'
               : 'bg-white text-gray-600 border border-gray-300 hover:bg-gray-100'
           }`}
         >

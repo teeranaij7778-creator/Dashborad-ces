@@ -3,21 +3,21 @@ import { networkSummaryRows, months4 } from '../data.js'
 function NetworkSummaryTab() {
   return (
     <div>
-      <div className="bg-indigo-700 text-white text-sm font-bold px-4 py-2 rounded-t mb-0">
+      <div className="bg-gradient-to-r from-[#5a7a10] to-[#4a6a00] text-white text-sm font-bold px-4 py-2.5 rounded-t">
         CX Dashboard: Network (Summary)
       </div>
-      <div className="bg-indigo-50 border border-indigo-200 px-4 py-2 text-xs text-indigo-700 mb-4">
+      <div className="bg-[#9DC41A]/10 border border-[#9DC41A]/30 px-4 py-2 text-xs text-[#4a6a00] mb-4 rounded-b">
         Driver: Perception — Network Satisfaction | Customers impacted Jan-26 to Dec-26
       </div>
 
-      <div className="overflow-x-auto mb-6">
-        <table className="w-full text-sm border-collapse">
+      <div className="overflow-x-auto mb-6 rounded-xl border border-gray-200 shadow-sm">
+        <table className="w-full text-sm border-collapse bg-white">
           <thead>
-            <tr className="bg-gray-100">
-              <th className="border border-gray-300 px-3 py-2 text-left text-gray-600 font-semibold">Metric</th>
-              <th className="border border-gray-300 px-3 py-2 text-left text-gray-600 font-semibold">Category</th>
+            <tr className="bg-gray-50 border-b border-gray-200">
+              <th className="border-r border-gray-200 px-3 py-2.5 text-left text-gray-600 font-semibold text-xs uppercase tracking-wider">Metric</th>
+              <th className="border-r border-gray-200 px-3 py-2.5 text-left text-gray-600 font-semibold text-xs uppercase tracking-wider">Category</th>
               {months4.map(m => (
-                <th key={m} className="border border-gray-300 px-3 py-2 text-center w-24 text-gray-600 font-semibold whitespace-nowrap">
+                <th key={m} className="border-r border-gray-200 last:border-r-0 px-3 py-2.5 text-center w-24 text-gray-600 font-semibold text-xs uppercase tracking-wider whitespace-nowrap">
                   {m}
                 </th>
               ))}
@@ -25,11 +25,11 @@ function NetworkSummaryTab() {
           </thead>
           <tbody>
             {networkSummaryRows.map((row, idx) => (
-              <tr key={row.key} className={idx % 2 === 0 ? 'bg-white' : 'bg-gray-50'}>
-                <td className="border border-gray-300 px-3 py-2 text-gray-700 font-medium">{row.label}</td>
-                <td className="border border-gray-300 px-3 py-2 text-gray-500 text-xs">{row.description}</td>
+              <tr key={row.key} className={idx % 2 === 0 ? 'bg-white border-b border-gray-100' : 'bg-gray-50/50 border-b border-gray-100'}>
+                <td className="border-r border-gray-200 px-3 py-2 text-gray-700 font-medium font-mono text-xs">{row.label}</td>
+                <td className="border-r border-gray-200 px-3 py-2 text-gray-500 text-xs">{row.description}</td>
                 {months4.map(m => (
-                  <td key={m} className="border border-gray-300 px-3 py-2 text-center text-gray-400">{''}</td>
+                  <td key={m} className="border-r border-gray-200 last:border-r-0 px-3 py-2 text-center text-gray-300">{''}</td>
                 ))}
               </tr>
             ))}
